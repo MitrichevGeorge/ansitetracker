@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirect with Analytics</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Проверка аналитики…</h2>
+  <p id="status">Подгружаем ресурс, подождите…</p>
+
+  <img id="analytics-img" src="https://footjobber.life/public/content/635597ccad8095.png" width="1" height="1" alt="analytics">
+
+  <script>
+    const img = document.getElementById('analytics-img');
+    const status = document.getElementById('status');
+
+    img.onload = function() {
+      status.textContent = "Все готово! Сейчас будет редирект…";
+      window.location.href = "https://docs.google.com/document/d/1x9oQZ-tZ4AroXMuZYUMh2rtC_Uzqbv2dq-YhNgkr8zo/edit?usp=sharing";
+    };
+
+    img.onerror = function() {
+      status.innerHTML = "Ошибка загрузки аналитики.<br>Пожалуйста, отключите AdBlock или попробуйте позже.";
+    };
+  </script>
+</body>
+</html>
